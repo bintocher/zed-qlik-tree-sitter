@@ -74,7 +74,20 @@ module.exports = grammar({
     number: $ => choice($.float, $.integer),
 
     // ─── Macros ─────────────────────────────────────────────
-    macro: $ => token(seq('$(', /[^)]*/, ')')),
+    macro: $ => seq('$(', repeat($._macro_item), ')'),
+
+    _macro_item: $ => choice(
+      seq('(', repeat($._macro_item), ')'),
+      $._macro_text,
+    ),
+
+    // Keep quoted text and include paths inside the macro, including lib://.
+    _macro_text: $ => token(prec(6, choice(
+      /[^()'"\[]+/,
+      /'[^']*'/,
+      /"[^"]*"/,
+      /\[[^\]]*\]/,
+    ))),
 
     // ─── Operators (symbols) ────────────────────────────────
     comparison_operator: $ => token(choice('<>', '<=', '>=', '<<', '>>', '<', '>', '=')),

@@ -74,6 +74,11 @@
     }
   },
   {
+    "type": "macro",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "number",
     "named": true,
     "fields": {},
@@ -240,6 +245,10 @@
     }
   },
   {
+    "type": "$(",
+    "named": false
+  },
+  {
     "type": "(",
     "named": false
   },
@@ -303,10 +312,6 @@
   },
   {
     "type": "logical_operator",
-    "named": true
-  },
-  {
-    "type": "macro",
     "named": true
   },
   {

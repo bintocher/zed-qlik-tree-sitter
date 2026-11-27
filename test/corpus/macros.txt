@@ -8,3 +8,41 @@ $(vMyVariable);
 
 (source_file
   (macro))
+
+===
+Parameterized macro with a nested variable in an IF condition
+===
+
+IF $(eFileExists('$(vFile_SourceState)')) THEN
+    LOAD * RESIDENT SourceState;
+END IF
+
+---
+
+(source_file
+  (keyword)
+  (macro)
+  (keyword)
+  (keyword)
+  (arithmetic_operator)
+  (keyword)
+  (identifier)
+  (keyword)
+  (keyword))
+
+===
+Nested parentheses, quoted delimiters, and include paths
+===
+
+$(Include=lib://10_scripts/_header.qvs);
+$(MUL($(#vFactor), 7));
+$(=IF(1=1, ')', ")"));
+$(=SUM([Field (net)]));
+
+---
+
+(source_file
+  (macro)
+  (macro)
+  (macro)
+  (macro))
